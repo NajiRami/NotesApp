@@ -2,6 +2,7 @@ POST http://localhost:3001/api/notes/
 Content-Type: application/json
 
 {
-  "content": "VS code rest client is a pretty handy tool",
-  "important": true
+  "content": "mongoDB is a NoSQL database",
+  "important": true,
+  "userId": "6b0ac5bea60a45accf01c880"
 }
