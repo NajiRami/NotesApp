@@ -64,6 +64,16 @@ const App = () => {
     noteService.create(noteObject).then(returnedNote => {
       setNotes(notes.concat(returnedNote))
       setNewNote('')
+    }).catch(error => {
+      if (error.response?.status === 401) {
+        handleLogout()
+        setErrorMessage('Your session has expired. Please log in again.')
+      } else {
+        setErrorMessage('Failed to add note')
+      }
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 5000)
     })
   }
 
