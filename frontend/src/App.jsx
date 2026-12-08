@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import Footer from './components/Footer'
+import LoginForm from './components/LoginForm'
 import Note from './components/Note'
+import NoteForm from './components/NoteForm'
 import Notification from './components/Notification'
 import noteService from './services/notes'
 import loginService from './services/login'
@@ -74,49 +76,28 @@ const App = () => {
 
   const notesToShow = showAll ? notes : notes.filter(note => note.important)
 
-  const loginForm = () => (
-    <form onSubmit={handleLogin}>
-      <div>
-        <label>
-          username
-          <input
-            type="text"
-            value={username}
-            onChange={({ target }) => setUsername(target.value)}
-          />
-        </label>
-      </div>
-      <div>
-        <label>
-          password
-          <input
-            type="password"
-            value={password}
-            onChange={({ target }) => setPassword(target.value)}
-          />
-        </label>
-      </div>
-      <button type="submit">login</button>
-    </form>
-  )
-
-  const noteForm = () => (
-    <form onSubmit={addNote}>
-      <input value={newNote} onChange={handleNoteChange} />
-      <button type="submit">save</button>
-    </form>
-  )
-
   return (
     <div>
       <h1>Notes</h1>
       <Notification message={errorMessage} />
 
-      { !user && loginForm() }
+      { !user && (
+        <LoginForm
+          username={username}
+          password={password}
+          onUsernameChange={setUsername}
+          onPasswordChange={setPassword}
+          onSubmit={handleLogin}
+        />
+      )}
       { user && (
         <div>
           <p>{user.name} logged in</p>
-          {noteForm()}
+          <NoteForm
+            newNote={newNote}
+            onNoteChange={handleNoteChange}
+            onSubmit={addNote}
+          />
         </div>
       )}
 
