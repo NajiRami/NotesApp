@@ -48,6 +48,12 @@ const App = () => {
     }
   }
 
+  const handleLogout = () => {
+    window.localStorage.removeItem('loggedNoteappUser')
+    noteService.setToken(null)
+    setUser(null)
+  }
+
   const addNote = event => {
     event.preventDefault()
     const noteObject = {
@@ -104,6 +110,7 @@ const App = () => {
       { user && (
         <div>
           <p>{user.name} logged in</p>
+          <button type="button" onClick={handleLogout}>logout</button>
           <NoteForm
             newNote={newNote}
             onNoteChange={handleNoteChange}
