@@ -1,8 +1,8 @@
 POST http://localhost:3001/api/notes/
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJhbWkiLCJpZCI6IjZiMGFjNWJlYTYwYTQ1YWNjZjAxYzg4MCIsImlhdCI6MTc5NjcxMzE0MX0.8kMp57kkAuM0N99T_33OeX67sjMlbX9jYccOWi9TP6Y
 
 {
-  "content": "mongoDB is a NoSQL database",
-  "important": true,
-  "userId": "6b0ac5bea60a45accf01c880"
+  "content": "test for token based authentication",
+  "important": true
 }
