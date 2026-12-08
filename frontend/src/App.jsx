@@ -109,8 +109,10 @@ const App = () => {
       )}
       { user && (
         <div>
-          <p>{user.name} logged in</p>
-          <button type="button" onClick={handleLogout}>logout</button>
+          <p>
+            {user.name} logged in
+            <button type="button" onClick={handleLogout}>logout</button>
+          </p>
           <NoteForm
             newNote={newNote}
             onNoteChange={handleNoteChange}
