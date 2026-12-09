@@ -10,11 +10,8 @@ import Togglable from './components/Togglable'
 
 const App = () => {
   const [notes, setNotes] = useState([])
-  const [newNote, setNewNote] = useState('')
   const [showAll, setShowAll] = useState(true)
   const [errorMessage, setErrorMessage] = useState(null)
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
 
   useEffect(() => {
@@ -32,20 +29,19 @@ const App = () => {
     }
   }, [])
 
-  const handleLogin = async event => {
-    event.preventDefault()
+  const handleLogin = async credentials => {
     try {
-      const user = await loginService.login({ username, password })
+      const user = await loginService.login(credentials)
       window.localStorage.setItem('loggedNoteappUser', JSON.stringify(user))
       noteService.setToken(user.token)
       setUser(user)
-      setUsername('')
-      setPassword('')
+      return true
     } catch (exception) {
       setErrorMessage('Wrong credentials')
       setTimeout(() => {
         setErrorMessage(null)
       }, 5000)
+      return false
     }
   }
 
@@ -55,26 +51,11 @@ const App = () => {
     setUser(null)
   }
 
-  const addNote = event => {
-    event.preventDefault()
-    const noteObject = {
-      content: newNote,
-      important: Math.random() > 0.5
-    }
-
-    noteService.create(noteObject).then(returnedNote => {
-      setNotes(notes.concat(returnedNote))
-      setNewNote('')
-    }).catch(error => {
-      if (error.response?.status === 401) {
-        handleLogout()
-        setErrorMessage('Your session has expired. Please log in again.')
-      } else {
-        setErrorMessage('Failed to add note')
-      }
-      setTimeout(() => {
-        setErrorMessage(null)
-      }, 5000)
+  const addNote = (noteObject) => {
+    noteService
+      .create(noteObject)
+      .then(returnedNote => {
+        setNotes(notes.concat(returnedNote))
     })
   }
 
@@ -98,23 +79,22 @@ const App = () => {
       })
   }
 
-  const handleNoteChange = event => {
-    setNewNote(event.target.value)
-  }
-
   const notesToShow = showAll ? notes : notes.filter(note => note.important)
 
   const loginForm = () => (
     <Togglable buttonLabel="login">
       <LoginForm
-        username={username}
-        password={password}
-        onUsernameChange={setUsername}
-        onPasswordChange={setPassword}
         onSubmit={handleLogin}
       />
     </Togglable>
   )
+
+  const noteForm = () => (
+    <Togglable buttonLabel="new note">
+      <NoteForm createNote={addNote} />
+    </Togglable>
+  )
+
 
   return (
     <div>
@@ -128,11 +108,7 @@ const App = () => {
             {user.name} logged in
             <button type="button" onClick={handleLogout}>logout</button>
           </p>
-          <NoteForm
-            newNote={newNote}
-            onNoteChange={handleNoteChange}
-            onSubmit={addNote}
-          />
+          {noteForm()}
         </div>
       )}
 
