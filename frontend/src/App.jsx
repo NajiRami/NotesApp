@@ -36,7 +36,7 @@ const App = () => {
       noteService.setToken(user.token)
       setUser(user)
       return true
-    } catch (exception) {
+    } catch  {
       setErrorMessage('Wrong credentials')
       setTimeout(() => {
         setErrorMessage(null)
@@ -57,7 +57,7 @@ const App = () => {
       .create(noteObject)
       .then(returnedNote => {
         setNotes(notes.concat(returnedNote))
-    })
+      })
   }
 
   const toggleImportanceOf = id => {
@@ -69,7 +69,7 @@ const App = () => {
       .then(returnedNote => {
         setNotes(notes.map(note => (note.id !== id ? note : returnedNote)))
       })
-      .catch(error => {
+      .catch( () => {
         setErrorMessage(
           `Note '${note.content}' was already removed from server`
         )
